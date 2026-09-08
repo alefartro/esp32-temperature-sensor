@@ -13,11 +13,11 @@ Diagnosis process:
 4. Tested all pins and all returned NaN, sensor damaged
 5. Concluded damage from reverse polarity
 
-Resolution 
+Resolution:
 Replace module and implemented pre-power wiring protocol to ensure no hardware damage.
 - Cross-reference datasheet before connection
 - Trace and verbalize every wire
 - Order components in multitudes (last case scenario)
 
-Outcome(hopefully)
+Outcome(hopefully):
 No more hardware failure or breakage and not overheating modules.
