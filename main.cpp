@@ -1,47 +1,42 @@
 #include <Arduino.h>
 #include <DHT.h>
-#define LED_COLD 5
-#define LED_WARM 13
-#define LED_HOT 21
-#define DHTPIN 4
-#define DHTTYPE DHT22
+#include <ESP32Servo.h>
+#define SERVO_PIN 13
+#define DHTPIN 5
+#define DHTTYPE DHT11
 DHT dht(DHTPIN, DHTTYPE);
-
+Servo myServo;
 
 void setup()
 {
     Serial.begin(115200);
     dht.begin();
-    pinMode(LED_COLD, OUTPUT);
-    pinMode(LED_WARM, OUTPUT);
-    pinMode(LED_HOT, OUTPUT);
+    delay(2000);
+    myServo.attach(SERVO_PIN, 500, 2400);
+    myServo.write(90);
+    delay(1000);
 }
 
 void loop()
 {
-    float temperature = dht.readTemperature();
+    delay(2000);
+  float temperature = dht.readTemperature();
     if (isnan(temperature)) {
         Serial.println("Failed to read from DHT sensor!");
         delay(2000);
         return;
     }
-    Serial.print("Temperature: "); Serial.print(temperature);
-    if (temperature < 50){
-  	    digitalWrite(LED_COLD, HIGH);
-  	    delay(1000); 
-  	    digitalWrite(LED_COLD, LOW);
-  	    delay(1000); 
+    Serial.print("Temperature: "); Serial.print(temperature); Serial.println(" °C");
+    if (temperature < 18){
+  	    myServo.write(0);
+        delay(1000);
     }
-    else if (temperature >= 50 && temperature < 70){
-  	    digitalWrite(LED_WARM, HIGH);
-  	    delay(1000); 
-  	    digitalWrite(LED_WARM, LOW);
-  	    delay(1000); 
+    else if (temperature < 25){
+  	    myServo.write(90);
+        delay(1000);
      }
     else {
-  	    digitalWrite(LED_HOT, HIGH);
-    	delay(1000); 
-  	    digitalWrite(LED_HOT, LOW);
-  	    delay(1000); 
+  	    myServo.write(180);
+        delay(1000);
   }
 }
